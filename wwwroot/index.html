@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat cursor</title>
+    <script type="module" crossorigin src="./assets/main-DX4IeJfV.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/audio-o83oOT2W.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-D8BqzTge.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <div class="window-card">
+        <!-- Top Header Bar -->
+        <header class="top-bar">
+          <div class="brand" id="brand-logo" title="Cat cursor — Click to meow!">
+            <img class="brand-cat-icon" src="./cat-logo.png" width="34" height="34" alt="Cat cursor" draggable="false" />
+            <span class="brand-title">Cat cursor</span>
+          </div>
+
+          <div class="header-right">
+            <button id="live-cursor-btn" class="live-pill" type="button" title="Toggle live Windows desktop cat cursor (Ctrl+Alt+C)">
+              <span class="live-dot"></span>
+              <span id="live-cursor-label">Live cursor</span>
+            </button>
+
+            <nav class="tab-bar" role="tablist" aria-label="Views">
+              <button class="tab-btn active" data-tab="playground" role="tab" aria-selected="true">Playground</button>
+              <button class="tab-btn" data-tab="sprites" role="tab" aria-selected="false">Sprite sheet</button>
+              <button class="tab-btn" data-tab="mechanism" role="tab" aria-selected="false">Mechanism</button>
+            </nav>
+          </div>
+        </header>
+
+        <!-- TAB 1: PLAYGROUND -->
+        <main id="tab-playground" class="tab-panel active">
+          <!-- Desktop-like Playground Stage -->
+          <div id="playground-stage" class="playground-stage">
+            <!-- Files layer -->
+            <div id="files-layer" class="files-layer"></div>
+
+            <!-- Open mini windows layer (meow.txt Notepad preview & Info modal) -->
+            <div id="windows-layer" class="windows-layer"></div>
+
+            <!-- Left Vertical Golden Volume Slider (shown when Volume action active) -->
+            <div id="volume-widget" class="volume-widget hidden" aria-label="Volume slider">
+              <div class="volume-track" id="volume-track">
+                <div class="volume-fill" id="volume-fill" style="height: 74%">
+                  <svg class="volume-speaker" viewBox="0 0 24 24" width="18" height="18" fill="#111113">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                    <path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="#111113" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trailing yarn string SVG overlay -->
+            <svg id="yarn-string-svg" class="yarn-string-svg" aria-hidden="true">
+              <path id="yarn-string-outline" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="yarn-string-path" fill="none" stroke="#d8a228" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <!-- Draggable Golden Yarn Ball -->
+            <div id="yarn-ball" class="yarn-ball" role="button" aria-label="Yarn ball">
+              <canvas id="yarn-canvas" width="96" height="96"></canvas>
+            </div>
+
+            <!-- Interactive Live 3D Cat Cursor Canvas -->
+            <div id="pg-cat-wrap" class="pg-cat-wrap" aria-hidden="true">
+              <canvas id="pg-cat-fx" class="pg-cat-fx" width="220" height="220"></canvas>
+            </div>
+
+            <!-- Right-click context menu -->
+            <div id="context-menu" class="context-menu hidden" role="menu"></div>
+
+            <!-- Bottom 2 x 6 Action Dock -->
+            <div id="action-dock" class="action-dock" aria-label="Cat cursor actions"></div>
+          </div>
+        </main>
+
+        <!-- TAB 2: SPRITE SHEET -->
+        <main id="tab-sprites" class="tab-panel">
+          <div id="sprite-overview" class="sprite-overview">
+            <div id="sprite-grid" class="sprite-grid"></div>
+          </div>
+          <div id="sprite-detail" class="sprite-detail hidden">
+            <div class="sprite-detail-header">
+              <h2 id="sprite-detail-title">Wake up</h2>
+              <div class="sprite-detail-actions">
+                <button id="export-sheet-btn" class="pill-soft" type="button">Export PNG</button>
+                <button id="sprite-back-btn" class="pill-soft" type="button">All animations</button>
+              </div>
+            </div>
+            <div id="sprite-detail-grid" class="sprite-detail-grid"></div>
+          </div>
+        </main>
+
+        <!-- TAB 3: MECHANISM -->
+        <main id="tab-mechanism" class="tab-panel">
+          <div class="mechanism-layout">
+            <div id="mech-stage" class="mech-stage" title="Drag left/right to orbit the 3D cat">
+              <div id="mech-turntable" class="mech-turntable">
+                <div class="turntable-dots" id="turntable-dots"></div>
+              </div>
+              <div id="mech-cat-wrap" class="mech-cat-wrap">
+                <canvas id="mech-overlay-canvas" class="mech-overlay-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- 3-Row Animation Selector Pills -->
+            <div id="mech-anim-pills" class="mech-anim-pills"></div>
+
+            <!-- Bottom Playback & Rig Control Bar -->
+            <div class="mech-controls">
+              <!-- 8-Way Compass Rose -->
+              <div id="compass-pad" class="compass-pad" aria-label="View direction">
+                <button data-dir="5" title="Up-Left">↖</button>
+                <button data-dir="4" title="Back">↑</button>
+                <button data-dir="3" title="Up-Right">↗</button>
+                <button data-dir="6" title="Left">←</button>
+                <span class="compass-center">•</span>
+                <button data-dir="2" title="Right">→</button>
+                <button data-dir="7" class="active" title="Front-Left">↙</button>
+                <button data-dir="0" title="Front">↓</button>
+                <button data-dir="1" title="Front-Right">↘</button>
+              </div>
+
+              <!-- Transport + Timeline + Speed -->
+              <div class="mech-transport-col">
+                <div class="transport-row">
+                  <button id="mech-prev" class="icon-circle" title="Previous frame">‹</button>
+                  <button id="mech-play" class="icon-circle" title="Play / Pause">⏸</button>
+                  <button id="mech-next" class="icon-circle" title="Next frame">›</button>
+                  <span id="mech-frame-label" class="frame-label">Frame 1 of 16</span>
+                </div>
+                <input id="mech-scrubber" class="mech-scrubber" type="range" min="1" max="16" value="1" />
+                <div class="speed-row">
+                  <button class="speed-pill" data-speed="0.25">0.25x</button>
+                  <button class="speed-pill" data-speed="0.5">0.5x</button>
+                  <button class="speed-pill active" data-speed="1">1x</button>
+                </div>
+              </div>
+
+              <!-- Show bones toggle -->
+              <button id="show-bones-btn" class="bones-btn" type="button">Show bones</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+  </body>
+</html>
