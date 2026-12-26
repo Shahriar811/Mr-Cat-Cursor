@@ -1,0 +1,18 @@
+# .NET build artifacts
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.cache
+
+# Node / Vite build dependencies
+web/node_modules/
+web/.vite/
+
+# Local IDE & OS files
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
+*.log
