@@ -115,7 +115,7 @@ public sealed class DesktopOverlayForm : Form
 
     public async Task InitializeAsync(string skin, bool muted, double volume)
     {
-        string userData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CatCursor", "OverlayWebView2");
+        string userData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MrCatCursor", "OverlayWebView2");
         Directory.CreateDirectory(userData);
         var opts = new CoreWebView2EnvironmentOptions("--enable-gpu-rasterization --enable-zero-copy --ignore-gpu-blocklist --force-high-performance-gpu");
         var env = await CoreWebView2Environment.CreateAsync(null, userData, opts);

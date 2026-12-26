@@ -1,8 +1,8 @@
-# Cat cursor
+# Mr Cat Cursor
 
 A die-cut sticker 3D skeletal cat cursor and desktop companion for **Windows 10/11**, built with **.NET 9 (WPF/WinForms + WebView2)** and **Three.js**.
 
-[![Release](https://img.shields.io/badge/Windows-CatCursor.exe-e8b337?style=flat-square&logo=windows)](https://github.com/Shahriar811/Cat-Follows/releases)
+[![Release](https://img.shields.io/badge/Windows-MrCatCursor.exe-e8b337?style=flat-square&logo=windows)](https://github.com/Shahriar811/Mr-Cat-Cursor/releases)
 
 | Playground | Sprite sheet | Mechanism (`Show bones`) |
 | :---: | :---: | :---: |
@@ -10,8 +10,8 @@ A die-cut sticker 3D skeletal cat cursor and desktop companion for **Windows 10/
 
 ## Download
 
-- Grab the standalone **`CatCursor.exe`** from the **[Releases page](https://github.com/Shahriar811/Cat-Follows/releases)** (or [`release/CatCursor.exe`](release/CatCursor.exe) in this repo).
-- No installation needed — just double-click `CatCursor.exe` (uses the built-in Windows Edge WebView2 Runtime).
+- Grab the standalone **`MrCatCursor.exe`** from the **[Releases page](https://github.com/Shahriar811/Mr-Cat-Cursor/releases)** (or [`release/MrCatCursor.exe`](release/MrCatCursor.exe) in this repo).
+- No installation needed — just double-click `MrCatCursor.exe` (uses the built-in Windows Edge WebView2 Runtime).
 - Press **`Ctrl+Alt+C`** anytime to toggle the **Live desktop cursor** overlay on/off across all Windows apps.
 
 ## Features
@@ -46,10 +46,10 @@ npm run build
 
 # 2. Build the WPF desktop app
 cd ..
-dotnet build CatCursor.csproj -c Release
+dotnet build MrCatCursor.csproj -c Release
 
 # 3. Publish standalone single-file executable
-dotnet publish CatCursor.csproj -c Release -r win-x64 --self-contained false `
+dotnet publish MrCatCursor.csproj -c Release -r win-x64 --self-contained false `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 ```
 

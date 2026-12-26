@@ -577,7 +577,7 @@ function openInfoWindow(file) {
     `<div class="info-grid">
       <div class="k">Kind:</div><div class="v">Plain Text Document</div>
       <div class="k">Size:</div><div class="v">${file.content.length} bytes (4 KB on disk)</div>
-      <div class="k">Where:</div><div class="v">Desktop • Cat cursor</div>
+      <div class="k">Where:</div><div class="v">Desktop • Mr Cat Cursor</div>
       <div class="k">Created:</div><div class="v">${file.created}</div>
       <div class="k">Tags:</div><div class="v">${file.tagColor ? 'Tagged' : 'None'}</div>
     </div>`,

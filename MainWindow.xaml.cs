@@ -103,7 +103,7 @@ public partial class MainWindow : Window
 
         string userData = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "CatCursor",
+            "MrCatCursor",
             "StudioWebView2");
         Directory.CreateDirectory(userData);
 
@@ -357,7 +357,7 @@ public partial class MainWindow : Window
         string ver = asm.GetName().Version?.ToString() ?? "1.0.0";
         string bundleDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "CatCursor",
+            "MrCatCursor",
             "bundle",
             ver);
         string webOut = Path.Combine(bundleDir, "wwwroot");
@@ -396,7 +396,7 @@ public partial class MainWindow : Window
         }
 
         var menu = new Forms.ContextMenuStrip();
-        var showItem = new Forms.ToolStripMenuItem("Show Cat cursor", null, (_, _) =>
+        var showItem = new Forms.ToolStripMenuItem("Show Mr Cat Cursor", null, (_, _) =>
         {
             Show();
             WindowState = WindowState.Normal;
@@ -432,7 +432,7 @@ public partial class MainWindow : Window
 
         _trayIcon = new Forms.NotifyIcon
         {
-            Text = "Cat cursor",
+            Text = "Mr Cat Cursor",
             Icon = icon,
             ContextMenuStrip = menu,
             Visible = true,

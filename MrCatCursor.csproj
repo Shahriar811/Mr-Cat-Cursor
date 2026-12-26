@@ -8,10 +8,10 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <AssemblyName>CatCursor</AssemblyName>
+    <AssemblyName>MrCatCursor</AssemblyName>
     <RootNamespace>CatCursor</RootNamespace>
-    <Title>Cat cursor</Title>
-    <Version>1.0.0</Version>
+    <Title>Mr Cat Cursor</Title>
+    <Version>1.1.0</Version>
     <ApplicationIcon>Assets\catcursor.ico</ApplicationIcon>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
